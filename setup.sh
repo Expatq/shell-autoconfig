@@ -16,10 +16,9 @@ if [[ $OS == ubuntu ]]; then
     sudo apt update
     sudo apt install -y zsh curl git
 
-    # neovim — PPA for actual version (apt has old version of neovim)
-    sudo add-apt-repository -y ppa:neovim-ppa/unstable
-    sudo apt update
-    sudo apt install -y neovim
+    curl -Lo /tmp/nvim.appimage https://github.com/neovim/neovim/releases/latest/download/nvim-linux-x86_64.appimage
+    chmod +x /tmp/nvim.appimage
+    sudo mv /tmp/nvim.appimage /usr/local/bin/nvim
 
     # starship
     curl -sS https://starship.rs/install.sh | sh -s -- --yes
