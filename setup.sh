@@ -50,8 +50,7 @@ cat > "$HOME/.zshrc" << 'EOF'
 export ZINIT_HOME="$HOME/.local/share/zinit/zinit.git"
 source $ZINIT_HOME/zinit.zsh
 
-# Starship prompt
-eval "$(starship init zsh)"
+# Starship prompt (init is appended at end of setup.sh)
 export STARSHIP_LOG=error
 
 # Autocomplete settings
@@ -138,6 +137,10 @@ disabled = true
 [time]
 disabled = true
 EOF
+
+printf '\neval "$(starship init zsh)"\n' >> "$HOME/.zshrc"
+
+zsh -c 'source ~/.zshrc'
 
 echo ""
 echo "Done. Restart terminal (or run: exec zsh) to apply."
